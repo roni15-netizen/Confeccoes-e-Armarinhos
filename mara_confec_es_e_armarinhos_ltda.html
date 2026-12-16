@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mara Confecções e Armarinhos LTDA | Moda, Tecidos & Aviamentos</title>
+    <meta name="description" content="Mara Confecções e Armarinhos LTDA (CNPJ 06.287.924/0001-05) - Tradição e qualidade em confecções, tecidos, aviamentos e artigos para costura e artesanato no atacado e varejo.">
+    
+    <!-- Google Fonts: Inter e Playfair Display para elegância editorial -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuração Customizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            wine: '#7C2D36',       // Vinho / Terracota profundo
+                            wineDark: '#5B1E25',   // Vinho escuro para hover
+                            terracotta: '#B85D43', // Terracota acolhedor
+                            cream: '#FAF7F2',      // Creme suave de fundo
+                            sand: '#F1EAE0',       // Areia para contraste de cards
+                            gold: '#C59B5F',       // Dourado discreto
+                            charcoal: '#1F2937',   // Cinza chumbo refinado para textos
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos auxiliares suaves */
+        .glass-header {
+            background-color: rgba(250, 247, 242, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #7C2D36 0%, #B85D43 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .pattern-dots {
+            background-image: radial-gradient(#C59B5F 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-charcoal antialiased selection:bg-brand-wine selection:text-white">
+
+    <!-- ==================== 1. CABEÇALHO FIXO ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header border-b border-stone-200/80 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logotipo Estilizado -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-brand-wine text-white flex items-center justify-center shadow-md group-hover:bg-brand-wineDark transition-colors">
+                        <!-- Ícone SVG personalizado de carretel e agulha -->
+                        <svg class="w-6 h-6 text-brand-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                            <path d="m15 5 4 4"/>
+                            <path d="M4 14c3-1 5 2 8 1s4-4 7-3"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-brand-wine leading-none">
+                            Mara
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-stone-500 mt-0.5">
+                            Confecções & Armarinhos
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-sm font-medium text-stone-700 hover:text-brand-wine transition-colors">Início</a>
+                    <a href="#sobre" class="text-sm font-medium text-stone-700 hover:text-brand-wine transition-colors">Sobre & Dados</a>
+                    <a href="#catalogo" class="text-sm font-medium text-stone-700 hover:text-brand-wine transition-colors">Produtos</a>
+                    <a href="#diferenciais" class="text-sm font-medium text-stone-700 hover:text-brand-wine transition-colors">Diferenciais</a>
+                    <a href="#contato" class="text-sm font-medium text-stone-700 hover:text-brand-wine transition-colors">Contato</a>
+                </nav>
+
+                <!-- Botão CTA Desktop -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="openQuoteModal('Atendimento Geral / Orçamento')" class="inline-flex items-center gap-2 bg-brand-wine hover:bg-brand-wineDark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all cursor-pointer">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-brand-gold"></i>
+                        <span>Solicitar Orçamento</span>
+                    </button>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" class="p-2.5 rounded-xl text-stone-700 hover:bg-brand-sand focus:outline-none" aria-label="Abrir menu">
+                        <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-cream border-b border-stone-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-brand-sand hover:text-brand-wine">Início</a>
+            <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-brand-sand hover:text-brand-wine">Sobre & Dados</a>
+            <a href="#catalogo" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-brand-sand hover:text-brand-wine">Produtos</a>
+            <a href="#diferenciais" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-brand-sand hover:text-brand-wine">Diferenciais</a>
+            <a href="#contato" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-stone-800 hover:bg-brand-sand hover:text-brand-wine">Contato</a>
+            <div class="pt-3 px-2">
+                <button onclick="openQuoteModal('Orçamento via Mobile')" class="w-full flex items-center justify-center gap-2 bg-brand-wine text-white font-semibold px-5 py-3.5 rounded-xl shadow-md">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-brand-gold"></i>
+                    <span>Falar com Consultor</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. SEÇÃO HERO ==================== -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Elementos decorativos sutis -->
+        <div class="absolute top-20 right-0 w-72 h-72 bg-brand-gold/10 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 left-0 w-96 h-96 bg-brand-wine/5 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Coluna de Texto -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-sand border border-brand-gold/30 text-brand-wine text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-brand-terracotta animate-pulse"></span>
+                        <span>Atacado & Varejo • Tradição Têxtil</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-charcoal leading-[1.15]">
+                        Tradição, estilo e qualidade em <span class="text-gradient">confecções e armarinhos</span>.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Na <strong>Mara Confecções e Armarinhos LTDA</strong>, reunimos peças prontas de excelente acabamento, tecidos selecionados e uma linha completa de aviamentos para costureiras, ateliês, lojistas e clientes exigentes.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-wine hover:bg-brand-wineDark text-white font-semibold px-7 py-4 rounded-xl shadow-lg shadow-brand-wine/20 transition-all">
+                            <span>Explorar Catálogo</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="openQuoteModal('Cotação Atacado / Varejo')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-sand text-brand-charcoal border border-stone-300 font-semibold px-7 py-4 rounded-xl transition-all cursor-pointer">
+                            <i data-lucide="file-text" class="w-4 h-4 text-brand-wine"></i>
+                            <span>Cotação Atacado & Varejo</span>
+                        </button>
+                    </div>
+
+                    <!-- Selos de Confiança Corporativa -->
+                    <div class="pt-6 border-t border-stone-200/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-brand-wine">Desde 1969</p>
+                            <p class="text-xs text-stone-500 font-medium">Mais de 55 anos de história</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-brand-wine">+3.500</p>
+                            <p class="text-xs text-stone-500 font-medium">Itens em aviamentos e moda</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-brand-wine">São Luís</p>
+                            <p class="text-xs text-stone-500 font-medium">Sede no Maranhão • Brasil</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Visual / Composição Editorial -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-brand-sand aspect-[4/5] max-w-md mx-auto">
+                        <img 
+                            src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80" 
+                            alt="Tecidos, confecções e materiais de costura Mara Confecções e Armarinhos" 
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/800x1000/7C2D36/FAF7F2?text=Mara+Confeccoes+%26+Armarinhos'"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal/70 via-transparent to-transparent"></div>
+                        
+                        <!-- Card Flutuante Institucional -->
+                        <div class="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-stone-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-brand-wine/10 text-brand-wine flex items-center justify-center shrink-0">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-brand-terracotta">Empresa Ativa • Matriz</p>
+                                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                    </div>
+                                    <p class="text-sm font-semibold text-brand-charcoal">Mara Confecções e Armarinhos LTDA</p>
+                                    <p class="text-xs text-stone-500">CNPJ: 06.287.924/0001-05 • São Luís/MA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Padrão pontilhado decorativo -->
+                    <div class="hidden sm:block absolute -bottom-6 -right-6 w-32 h-32 pattern-dots opacity-40 -z-10"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SEÇÃO SOBRE A EMPRESA & DADOS CADASTRAIS ==================== -->
+    <section id="sobre" class="py-20 bg-white border-y border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Imagem / Mosaico -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img 
+                                src="https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=600&q=80" 
+                                alt="Linhas e aviamentos coloridos" 
+                                class="w-full h-56 object-cover rounded-2xl shadow-md"
+                                onerror="this.src='https://placehold.co/400x450/B85D43/FAF7F2?text=Aviamentos'"
+                            >
+                            <div class="bg-brand-wine text-white p-6 rounded-2xl shadow-md">
+                                <i data-lucide="scissors" class="w-7 h-7 text-brand-gold mb-3"></i>
+                                <h3 class="font-serif text-lg font-bold">Curadoria Têxtil</h3>
+                                <p class="text-xs text-stone-200 mt-1 leading-relaxed">
+                                    Seleção criteriosa de matérias-primas e acabamentos duráveis desde 1969.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-6">
+                            <div class="bg-brand-sand p-6 rounded-2xl border border-stone-200/80">
+                                <i data-lucide="store" class="w-7 h-7 text-brand-wine mb-3"></i>
+                                <h3 class="font-serif text-lg font-bold text-brand-charcoal">Varejo & Atacado</h3>
+                                <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+                                    Condições flexíveis para consumidores finais, costureiras e revendedores.
+                                </p>
+                            </div>
+                            <img 
+                                src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=600&q=80" 
+                                alt="Confecções e vestuário organizado" 
+                                class="w-full h-56 object-cover rounded-2xl shadow-md"
+                                onerror="this.src='https://placehold.co/400x450/C59B5F/1F2937?text=Confeccoes'"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conteúdo Institucional -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">Sobre Nossa Empresa</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-charcoal leading-tight">
+                        Mais de cinco décadas de tradição no comércio de confecções e armarinhos.
+                    </h2>
+                    
+                    <p class="text-stone-600 leading-relaxed">
+                        Fundada em <strong>18 de abril de 1969</strong> sob a razão social <strong>Mara Confecções e Armarinhos LTDA</strong> (CNPJ <strong>06.287.924/0001-05</strong>), nossa empresa construiu uma trajetória sólida em São Luís/MA pautada pela confiança, transparência comercial e paixão pelo universo têxtil.
+                    </p>
+                    
+                    <p class="text-stone-600 leading-relaxed">
+                        Atuamos como referência no comércio de artigos do vestuário, complementos, tecidos e armarinhos em geral. Seja para renovar o guarda-roupa ou abastecer seu ateliê de costura e artesanato, oferecemos atendimento próximo, estoque diversificado e rigoroso compromisso fiscal e cadastral.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-brand-cream border border-stone-200/70">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-wine shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="font-semibold text-sm text-brand-charcoal">Moda & Vestuário</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">Artigos do vestuário e acessórios para toda a família.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-brand-cream border border-stone-200/70">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-wine shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="font-semibold text-sm text-brand-charcoal">Armarinho Completo</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">Linhas, zíperes, botões, rendas, fitas e ferramentas de precisão.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bloco Estruturado: Ficha Cadastral Oficial & Endereço Completo -->
+            <div class="bg-brand-cream rounded-3xl p-6 sm:p-10 border border-stone-200/90 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-stone-200">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">Transparência & Registro Oficial</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-charcoal mt-1">
+                            Dados Cadastrais & Localização
+                        </h3>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold self-start sm:self-auto">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span>SITUAÇÃO CADASTRAL: ATIVA</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Coluna Esquerda: Ficha CNPJ Receita Federal -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-stone-200/80">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Razão Social</p>
+                            <p class="text-sm font-bold text-brand-charcoal mt-1">MARA CONFECCOES E ARMARINHOS LTDA</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-stone-200/80 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">CNPJ (Matriz)</p>
+                                <p class="text-sm font-bold text-brand-wine mt-1">06.287.924/0001-05</p>
+                            </div>
+                            <button onclick="copyCnpj()" class="px-3 py-1.5 rounded-lg bg-brand-sand hover:bg-brand-wine text-brand-wine hover:text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer" title="Copiar CNPJ">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-stone-200/80">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Nome Fantasia & Abertura</p>
+                            <p class="text-sm font-semibold text-brand-charcoal mt-1">MARA • Fundada em 18/04/1969</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-2xl border border-stone-200/80">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Natureza Jurídica</p>
+                            <p class="text-sm font-semibold text-brand-charcoal mt-1">Sociedade Empresária Limitada</p>
+                        </div>
+
+                        <div class="sm:col-span-2 bg-white p-4 rounded-2xl border border-stone-200/80">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Atividade Econômica Principal (CNAE)</p>
+                            <p class="text-sm font-semibold text-brand-charcoal mt-1">
+                                47.81-4-00 — Comércio varejista de artigos do vestuário e acessórios • Armarinhos em geral
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Cartão de Endereço Completo & Google Maps -->
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border-2 border-brand-gold/40 shadow-sm flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-brand-wine text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-brand-gold"></i>
+                                </div>
+                                <div>
+                    <!-- Coluna Direita: Cartão de Endereço Completo Institucional -->
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-stone-200/90 shadow-sm flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-brand-wine text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-brand-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-brand-terracotta">Endereço da Sede</p>
+                                    <h4 class="font-serif text-lg font-bold text-brand-charcoal">São Luís — Maranhão</h4>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-brand-cream border border-stone-200/80 space-y-1 text-sm text-stone-700">
+                                <p class="font-bold text-brand-charcoal">Avenida Jaime Tavares, nº 1958</p>
+                                <p>Edifício Távola Center • Sala 314</p>
+                                <p>Bairro: <strong>Areinha</strong></p>
+                                <p>Cidade/UF: <strong>São Luís - MA</strong> • Brasil</p>
+                                <p class="pt-1 font-semibold text-brand-wine">CEP: 65025-470</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-2 text-xs text-stone-600 pt-1">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="clock" class="w-4 h-4 text-brand-wine shrink-0"></i>
+                                    <span>Seg a Sex: 08h às 18h • Sáb: 08h às 13h</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="mail" class="w-4 h-4 text-brand-wine shrink-0"></i>
+                                    <span>comercial@maraconfeccoes.com.br</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-3">
+                            <span class="text-[11px] font-medium text-stone-500">Registro Oficial Receita Federal</span>
+                            <button 
+                                onclick="copyAddress()" 
+                                class="inline-flex items-center justify-center gap-1.5 bg-brand-sand hover:bg-brand-wine text-brand-wine hover:text-white text-xs font-semibold py-2 px-3.5 rounded-xl transition-colors cursor-pointer"
+                            >
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span id="copy-address-label">Copiar Endereço</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. VITRINE INTERATIVA DE PRODUTOS ==================== -->
+    <section id="catalogo" class="py-20 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">Nosso Portfólio</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-charcoal">
+                    Catálogo de Produtos & Categorias
+                </h2>
+                <p class="text-stone-600 text-sm sm:text-base">
+                    Filtre por segmento para conhecer nossas linhas principais. Trabalhamos com reposição constante e cotações personalizadas para pedidos em quantidade.
+                </p>
+            </div>
+
+            <!-- Botões de Filtro / Abas -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="catalog-filters">
+                <button data-filter="todos" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-brand-wine text-white shadow-sm cursor-pointer">
+                    Todos os Itens
+                </button>
+                <button data-filter="confeccoes" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-700 hover:bg-brand-sand border border-stone-200 cursor-pointer">
+                    Confecções & Moda
+                </button>
+                <button data-filter="aviamentos" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-700 hover:bg-brand-sand border border-stone-200 cursor-pointer">
+                    Aviamentos & Armarinhos
+                </button>
+                <button data-filter="tecidos" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-700 hover:bg-brand-sand border border-stone-200 cursor-pointer">
+                    Tecidos & Malhas
+                </button>
+                <button data-filter="artesanato" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-700 hover:bg-brand-sand border border-stone-200 cursor-pointer">
+                    Artesanato & Costura
+                </button>
+            </div>
+
+            <!-- Grid de Cards de Produtos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="products-grid">
+                
+                <!-- Card 1: Confecções -->
+                <article data-category="confeccoes" class="product-card bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-sand">
+                            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80" alt="Linha Casual e Básica" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/7C2D36/FAF7F2?text=Moda+Casual'">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-brand-wine text-[11px] font-bold px-3 py-1 rounded-full">
+                                Confecções & Moda
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-brand-charcoal group-hover:text-brand-wine transition-colors">
+                                Moda Casual & Dia a Dia
+                            </h3>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                Camisetas, blusas, calças, conjuntos e moda infantil/adulta com modelagem confortável e tecidos respiráveis.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="openQuoteModal('Confecções: Moda Casual & Dia a Dia')" class="w-full py-2.5 px-4 rounded-xl bg-brand-sand hover:bg-brand-wine text-brand-wine hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Solicitar Cotação</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 2: Confecções Íntima & Uniformes -->
+                <article data-category="confeccoes" class="product-card bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-sand">
+                            <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80" alt="Linha Básica e Corporativa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/B85D43/FAF7F2?text=Linha+Basica'">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-brand-wine text-[11px] font-bold px-3 py-1 rounded-full">
+                                Confecções & Moda
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-brand-charcoal group-hover:text-brand-wine transition-colors">
+                                Linha Íntima, Meias & Básicos
+                            </h3>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                Peças íntimas em algodão e microfibra, meias, pijamas e itens essenciais com alta durabilidade para revenda ou uso próprio.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="openQuoteModal('Confecções: Linha Íntima, Meias & Básicos')" class="w-full py-2.5 px-4 rounded-xl bg-brand-sand hover:bg-brand-wine text-brand-wine hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Solicitar Cotação</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 3: Aviamentos -->
+                <article data-category="aviamentos" class="product-card bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-sand">
+                            <img src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=600&q=80" alt="Linhas de Costura e Bordado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/7C2D36/FAF7F2?text=Linhas+e+Fios'">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-brand-terracotta text-[11px] font-bold px-3 py-1 rounded-full">
+                                Aviamentos & Armarinhos
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-brand-charcoal group-hover:text-brand-wine transition-colors">
+                                Linhas, Fios & Retrós
+                            </h3>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                Cartela completa de cores em linhas de costura reta, overloque, pesponto, bordado e crochê em cones e tubos.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="openQuoteModal('Aviamentos: Linhas, Fios & Retrós')" class="w-full py-2.5 px-4 rounded-xl bg-brand-sand hover:bg-brand-wine text-brand-wine hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Solicitar Cotação</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 4: Zíperes, Botões e Elásticos -->
+                <article data-category="aviamentos" class="product-card bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-sand">
+                            <img src="https://images.unsplash.com/photo-1605289982774-9a6fef564df8?auto=format&fit=crop&w=600&q=80" alt="Botões, Zíperes e Fechos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/C59B5F/262424?text=Botoes+e+Ziperes'">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-brand-terracotta text-[11px] font-bold px-3 py-1 rounded-full">
+                                Aviamentos & Armarinhos
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-brand-charcoal group-hover:text-brand-wine transition-colors">
+                                Zíperes, Botões & Elásticos
+                            </h3>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                Zíperes invisíveis, destacáveis e em metro, botões variados, colchetes, ilhoses, viés e elásticos de diversas larguras.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="openQuoteModal('Aviamentos: Zíperes, Botões & Elásticos')" class="w-full py-2.5 px-4 rounded-xl bg-brand-sand hover:bg-brand-wine text-brand-wine hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Solicitar Cotação</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 5: Tecidos Planos -->
+                <article data-category="tecidos" class="product-card bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-sand">
+                            <img src="https://images.unsplash.com/photo-1524234107056-1c1f48f64ab8?auto=format&fit=crop&w=600&q=80" alt="Tecidos Planos e Tricoline" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/7C2D36/FAF7F2?text=Tecidos+Planos'">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-brand-wine text-[11px] font-bold px-3 py-1 rounded-full">
+                                Tecidos & Malhas
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-brand-charcoal group-hover:text-brand-wine transition-colors">
+                                Tricolines, Algodão & Planos
+                            </h3>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                Tecidos lisos e estampados para camisaria, patchwork, decoração, cama, mesa e banho com excelente caimento.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="openQuoteModal('Tecidos: Tricolines, Algodão & Planos')" class="w-full py-2.5 px-4 rounded-xl bg-brand-sand hover:bg-brand-wine text-brand-wine hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Solicitar Cotação</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 6: Malhas e Helancas -->
+                <article data-category="tecidos" class="product-card bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-sand">
+                            <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=600&q=80" alt="Malhas, Viscolycra e Ribanas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/B85D43/FAF7F2?text=Malhas+e+Ribanas'">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-brand-wine text-[11px] font-bold px-3 py-1 rounded-full">
+                                Tecidos & Malhas
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-brand-charcoal group-hover:text-brand-wine transition-colors">
+                                Malhas, Viscolycra & Ribanas
+                            </h3>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                Malha fria, algodão penteado, suplex, helanca e punhos ribana para confecção de vestuário esportivo e casual.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="openQuoteModal('Tecidos: Malhas, Viscolycra & Ribanas')" class="w-full py-2.5 px-4 rounded-xl bg-brand-sand hover:bg-brand-wine text-brand-wine hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Solicitar Cotação</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 7: Artesanato -->
+                <article data-category="artesanato" class="product-card bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-sand">
+                            <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80" alt="Rendas, Fitas e Artesanato" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/C59B5F/262424?text=Rendas+e+Fitas'">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-brand-terracotta text-[11px] font-bold px-3 py-1 rounded-full">
+                                Artesanato & Costura
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-brand-charcoal group-hover:text-brand-wine transition-colors">
+                                Fitas, Rendas & Passamanarias
+                            </h3>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                Fitas de cetim, gorgurão, rendas guipir, sianinhas, bordado inglês, pérolas e apliques para laços e decoração.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="openQuoteModal('Artesanato: Fitas, Rendas & Passamanarias')" class="w-full py-2.5 px-4 rounded-xl bg-brand-sand hover:bg-brand-wine text-brand-wine hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Solicitar Cotação</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Card 8: Ferramentas de Costura -->
+                <article data-category="artesanato" class="product-card bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-brand-sand">
+                            <img src="https://images.unsplash.com/photo-1596900779744-2bdc4a90509a?auto=format&fit=crop&w=600&q=80" alt="Acessórios e Ferramentas de Costura" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/7C2D36/FAF7F2?text=Acessorio+Costura'">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-brand-terracotta text-[11px] font-bold px-3 py-1 rounded-full">
+                                Artesanato & Costura
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-serif text-lg font-bold text-brand-charcoal group-hover:text-brand-wine transition-colors">
+                                Acessórios & Ferramentas de Corte
+                            </h3>
+                            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                                Tesouras profissionais, agulhas manuais e para máquinas, alfinetes, fitas métricas, giz de alfaiate e bastidores.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="openQuoteModal('Artesanato: Acessórios & Ferramentas de Corte')" class="w-full py-2.5 px-4 rounded-xl bg-brand-sand hover:bg-brand-wine text-brand-wine hover:text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Solicitar Cotação</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SEÇÃO DE DIFERENCIAIS ==================== -->
+    <section id="diferenciais" class="py-20 bg-brand-wine text-white relative overflow-hidden">
+        <!-- Textura sutil -->
+        <div class="absolute inset-0 opacity-10 pattern-dots"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Por que escolher a Mara</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+                    Diferenciais que fortalecem o seu negócio e o seu dia a dia
+                </h2>
+                <p class="text-stone-200 text-sm sm:text-base">
+                    Estrutura comercial preparada para atender desde o cliente de balcão até compras corporativas e de produção.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Diferencial 1 -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 p-7 rounded-2xl hover:bg-white/15 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-brand-gold/20 text-brand-gold flex items-center justify-center mb-5">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">Variedade de Estoque</h3>
+                    <p class="text-sm text-stone-200 leading-relaxed">
+                        Amplo mix de produtos reunindo confecções prontas, tecidos variados e milhares de itens de armarinho em um só lugar.
+                    </p>
+                </div>
+
+                <!-- Diferencial 2 -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 p-7 rounded-2xl hover:bg-white/15 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-brand-gold/20 text-brand-gold flex items-center justify-center mb-5">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">Qualidade Garantida</h3>
+                    <p class="text-sm text-stone-200 leading-relaxed">
+                        Parceria com fornecedores e marcas reconhecidas no setor têxtil nacional, assegurando resistência e ótimo acabamento.
+                    </p>
+                </div>
+
+                <!-- Diferencial 3 -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 p-7 rounded-2xl hover:bg-white/15 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-brand-gold/20 text-brand-gold flex items-center justify-center mb-5">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">Atendimento Especializado</h3>
+                    <p class="text-sm text-stone-200 leading-relaxed">
+                        Equipe experiente pronta para auxiliar na escolha de tecidos, numerações, combinações de cores e aviamentos ideais.
+                    </p>
+                </div>
+
+                <!-- Diferencial 4 -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 p-7 rounded-2xl hover:bg-white/15 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-brand-gold/20 text-brand-gold flex items-center justify-center mb-5">
+                        <i data-lucide="tags" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-2">Atacado & Varejo</h3>
+                    <p class="text-sm text-stone-200 leading-relaxed">
+                        Tabela competitiva e condições diferenciadas para costureiras, ateliês, pequenas confecções e compras no varejo.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. SEÇÃO DE CONTATO ==================== -->
+    <section id="contato" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Informações de Atendimento -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-terracotta">Fale Conosco</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-charcoal">
+                        Estamos prontos para atender você
+                    </h2>
+                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                        Precisa verificar disponibilidade de estoque, solicitar orçamento para atacado ou tirar dúvidas sobre nossos produtos? Envie uma mensagem ou utilize nossos canais diretos.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Card Razão Social / CNPJ -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-cream border border-stone-200/80">
+                            <div class="w-10 h-10 rounded-xl bg-brand-wine text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="building-2" class="w-5 h-5 text-brand-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-brand-charcoal">Dados Institucionais</h4>
+                                <p class="text-xs text-stone-600 mt-0.5">Mara Confecções e Armarinhos LTDA</p>
+                                <p class="text-xs font-semibold text-brand-wine mt-0.5">CNPJ: 06.287.924/0001-05</p>
+                            </div>
+                        </div>
+
+                        <!-- Card Endereço Completo -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-cream border border-stone-200/80">
+                            <div class="w-10 h-10 rounded-xl bg-brand-wine text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-brand-gold"></i>
+                            </div>
+                            <div class="space-y-0.5">
+                                <h4 class="font-bold text-sm text-brand-charcoal">Endereço Comercial</h4>
+                                <p class="text-xs text-stone-700 font-medium">Avenida Jaime Tavares, nº 1958 — Edifício Távola Center, Sala 314</p>
+                                <p class="text-xs text-stone-600">Bairro Areinha — São Luís - MA, CEP 65025-470</p>
+                            </div>
+                        </div>
+
+                        <!-- Horário de Funcionamento -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-cream border border-stone-200/80">
+                            <div class="w-10 h-10 rounded-xl bg-brand-wine text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-brand-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-brand-charcoal">Horário de Atendimento</h4>
+                                <p class="text-xs text-stone-600 mt-0.5">Segunda a Sexta: 08:00 às 18:00</p>
+                                <p class="text-xs text-stone-600">Sábado: 08:00 às 13:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário Interativo -->
+                <div class="lg:col-span-7">
+                    <div class="bg-brand-cream p-6 sm:p-10 rounded-3xl border border-stone-200/90 shadow-sm">
+                        <h3 class="font-serif text-2xl font-bold text-brand-charcoal mb-2">
+                            Envie sua solicitação ou orçamento
+                        </h3>
+                        <p class="text-xs sm:text-sm text-stone-500 mb-6">
+                            Preencha os campos abaixo e nossa equipe retornará o mais breve possível.
+                        </p>
+
+                        <form id="contact-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nome" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Nome Completo / Empresa *</label>
+                                    <input type="text" id="nome" name="nome" required placeholder="Ex: Ana Paula / Ateliê Arte" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-wine/30 focus:border-brand-wine transition-all">
+                                </div>
+                                <div>
+                                    <label for="telefone" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">WhatsApp / Telefone *</label>
+                                    <input type="tel" id="telefone" name="telefone" required placeholder="(00) 90000-0000" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-wine/30 focus:border-brand-wine transition-all">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">E-mail</label>
+                                    <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com.br" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-wine/30 focus:border-brand-wine transition-all">
+                                </div>
+                                <div>
+                                    <label for="modalidade" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Modalidade de Compra *</label>
+                                    <select id="modalidade" name="modalidade" class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-wine/30 focus:border-brand-wine transition-all">
+                                        <option value="Varejo (Uso Pessoal)">Varejo (Uso Pessoal)</option>
+                                        <option value="Ateliê / Costureira Profissional">Ateliê / Costureira Profissional</option>
+                                        <option value="Atacado / Revenda (CNPJ)">Atacado / Revenda (CNPJ)</option>
+                                        <option value="Orçamento Corporativo / Uniformes">Orçamento Corporativo / Uniformes</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="assunto" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Categoria de Interesse</label>
+                                <input type="text" id="assunto" name="assunto" placeholder="Ex: Aviamentos, Tecidos, Confecções..." class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-wine/30 focus:border-brand-wine transition-all">
+                            </div>
+
+                            <div>
+                                <label for="mensagem" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Mensagem ou Lista de Itens *</label>
+                                <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Descreva os produtos, cores, quantidades ou dúvidas..." class="w-full px-4 py-3 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-wine/30 focus:border-brand-wine transition-all"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-wine hover:bg-brand-wineDark text-white font-semibold py-4 px-6 rounded-xl shadow-lg shadow-brand-wine/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="send" class="w-4 h-4 text-brand-gold"></i>
+                                <span>Enviar Solicitação</span>
+                            </button>
+
+                            <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm">
+                                <strong>Mensagem enviada com sucesso!</strong> A equipe da Mara Confecções e Armarinhos LTDA recebeu sua solicitação e responderá em breve.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. RODAPÉ COMPLETO ==================== -->
+    <footer class="bg-brand-charcoal text-stone-300 pt-16 pb-10 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-stone-800">
+                
+                <!-- Coluna Marca e Dados Oficiais -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-wine text-white flex items-center justify-center">
+                            <svg class="w-5 h-5 text-brand-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                                <path d="m15 5 4 4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-serif text-xl font-bold text-white block leading-none">Mara</span>
+                            <span class="text-[11px] uppercase tracking-widest text-stone-400">Confecções & Armarinhos</span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-400 leading-relaxed max-w-md">
+                        Soluções completas em vestuário, tecidos, aviamentos e artigos para costura e artesanato. Compromisso com qualidade, variedade e respeito ao cliente.
+                    </p>
+                    <div class="p-4 rounded-xl bg-stone-900/80 border border-stone-800 space-y-2 text-xs">
+                        <p class="text-stone-400"><strong class="text-stone-200">Razão Social:</strong> Mara Confecções e Armarinhos LTDA</p>
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-stone-400"><strong class="text-stone-200">CNPJ:</strong> <span id="cnpj-text">06.287.924/0001-05</span></p>
+                            <button onclick="copyCnpj()" class="text-brand-gold hover:underline font-medium flex items-center gap-1 cursor-pointer" title="Copiar CNPJ">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span id="copy-label">Copiar</span>
+                            </button>
+                        </div>
+                        <p class="text-stone-400 pt-1.5 border-t border-stone-800/80 leading-relaxed">
+                            <strong class="text-stone-200">Endereço:</strong> Avenida Jaime Tavares, nº 1958, Edifício Távola Center, Sala 314 — Bairro Areinha, São Luís - MA, CEP 65025-470
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. RODAPÉ COMPLETO ==================== -->
+    <footer class="bg-brand-charcoal text-stone-300 pt-16 pb-10 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-stone-800">
+                
+                <!-- Coluna Marca e Dados Oficiais -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-wine text-white flex items-center justify-center">
+                            <svg class="w-5 h-5 text-brand-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                                <path d="m15 5 4 4"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-serif text-xl font-bold text-white block leading-none">Mara</span>
+                            <span class="text-[11px] uppercase tracking-widest text-stone-400">Confecções & Armarinhos</span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-400 leading-relaxed max-w-md">
+                        Soluções completas em vestuário, tecidos, aviamentos e artigos para costura e artesanato. Compromisso com qualidade, variedade e respeito ao cliente.
+                    </p>
+                    <div class="p-4 rounded-xl bg-stone-900/80 border border-stone-800 space-y-1.5 text-xs">
+                        <p class="text-stone-400"><strong class="text-stone-200">Razão Social:</strong> Mara Confecções e Armarinhos LTDA</p>
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-stone-400"><strong class="text-stone-200">CNPJ:</strong> <span id="cnpj-text">06.287.924/0001-05</span></p>
+                            <button onclick="copyCnpj()" class="text-brand-gold hover:underline font-medium flex items-center gap-1 cursor-pointer" title="Copiar CNPJ">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span id="copy-label">Copiar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#inicio" class="text-stone-400 hover:text-brand-gold transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="text-stone-400 hover:text-brand-gold transition-colors">Sobre Nós</a></li>
+                        <li><a href="#catalogo" class="text-stone-400 hover:text-brand-gold transition-colors">Catálogo de Produtos</a></li>
+                        <li><a href="#diferenciais" class="text-stone-400 hover:text-brand-gold transition-colors">Diferenciais</a></li>
+                        <li><a href="#contato" class="text-stone-400 hover:text-brand-gold transition-colors">Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categorias -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white">Segmentos Atendidos</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span> Confecções Masculina, Feminina e Infantil</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span> Aviamentos, Linhas, Botões e Zíperes</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span> Tecidos Planos, Tricolines e Malhas</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span> Artigos para Artesanato e Costura Criativa</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-stone-500">
+                <p>© <span id="current-year"></span> Mara Confecções e Armarinhos LTDA — CNPJ 06.287.924/0001-05. Todos os direitos reservados.</p>
+                <p>Site Institucional & Comercial</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL RÁPIDO DE ORÇAMENTO ==================== -->
+    <div id="quote-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative animate-fade-in">
+            <button onclick="closeQuoteModal()" class="absolute top-5 right-5 p-2 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 cursor-pointer" aria-label="Fechar janela">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="w-11 h-11 rounded-xl bg-brand-wine/10 text-brand-wine flex items-center justify-center mb-4">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-brand-charcoal">Solicitar Cotação</h3>
+            <p class="text-xs text-stone-500 mt-1 mb-5">
+                Mara Confecções e Armarinhos LTDA • Atendimento rápido
+            </p>
+
+            <form id="modal-quote-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1">Item / Categoria Selecionada</label>
+                    <input type="text" id="modal-item" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-brand-sand border border-stone-200 text-xs font-semibold text-brand-wine">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1">Seu Nome *</label>
+                    <input type="text" id="modal-name" required placeholder="Digite seu nome" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-brand-wine">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1">WhatsApp para Retorno *</label>
+                    <input type="tel" id="modal-phone" required placeholder="(00) 90000-0000" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-brand-wine">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1">Detalhes do Pedido</label>
+                    <textarea id="modal-notes" rows="2" placeholder="Quantidades estimadas, cores ou dúvidas..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-brand-wine"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-wine hover:bg-brand-wineDark text-white font-semibold py-3.5 rounded-xl shadow-md transition-all cursor-pointer">
+                    Confirmar Pedido de Cotação
+                </button>
+            </form>
+
+            <div id="modal-feedback" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs">
+                <strong>Solicitação registrada!</strong> Nossa equipe comercial entrará em contato pelo WhatsApp informado.
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS DE INTERATIVIDADE ==================== -->
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // Atualizar ano automático no rodapé
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 1. Controle do Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Filtro Interativo do Catálogo de Produtos
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Atualizar estilo ativo nos botões
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-brand-wine', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+                });
+                btn.classList.remove('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+                btn.classList.add('bg-brand-wine', 'text-white', 'shadow-sm');
+
+                const selectedCategory = btn.getAttribute('data-filter');
+
+                productCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (selectedCategory === 'todos' || cardCategory === selectedCategory) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Controle do Modal de Cotação
+        const quoteModal = document.getElementById('quote-modal');
+        const modalItemInput = document.getElementById('modal-item');
+        const modalQuoteForm = document.getElementById('modal-quote-form');
+        const modalFeedback = document.getElementById('modal-feedback');
+
+        function openQuoteModal(itemName) {
+            modalItemInput.value = itemName;
+            modalFeedback.classList.add('hidden');
+            modalQuoteForm.classList.remove('hidden');
+            quoteModal.classList.remove('hidden');
+            quoteModal.classList.add('flex');
+        }
+
+        function closeQuoteModal() {
+            quoteModal.classList.add('hidden');
+            quoteModal.classList.remove('flex');
+        }
+
+        // Fechar modal clicando fora da caixa
+        quoteModal.addEventListener('click', (e) => {
+            if (e.target === quoteModal) {
+                closeQuoteModal();
+            }
+        });
+
+        modalQuoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            modalQuoteForm.classList.add('hidden');
+            modalFeedback.classList.remove('hidden');
+            setTimeout(() => {
+                modalQuoteForm.reset();
+                closeQuoteModal();
+            }, 2600);
+        });
+
+        // 4. Envio do Formulário de Contato Principal
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formFeedback.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+                formFeedback.classList.add('hidden');
+            }, 6000);
+        });
+
+        // 5. Função para Copiar CNPJ com segurança em iframe
+        function copyCnpj() {
+            const cnpj = '06.287.924/0001-05';
+            const tempInput = document.createElement('input');
+            tempInput.value = cnpj;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const label = document.getElementById('copy-label');
+                if (label) {
+                    label.textContent = 'Copiado!';
+                    setTimeout(() => {
+                        label.textContent = 'Copiar';
+                    }, 2000);
+                }
+            } catch (err) {
+                console.error('Erro ao copiar CNPJ:', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 6. Função para Copiar Endereço Completo
+        function copyAddress() {
+            const address = 'Mara Confecções e Armarinhos LTDA - Av. Jaime Tavares, 1958, Edifício Távola Center, Sala 314, Areinha, São Luís/MA - CEP 65025-470';
+            const tempInput = document.createElement('input');
+            tempInput.value = address;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const label = document.getElementById('copy-address-label');
+                if (label) {
+                    label.textContent = 'Endereço Copiado!';
+                    setTimeout(() => {
+                        label.textContent = 'Copiar Endereço';
+                    }, 2200);
+                }
+            } catch (err) {
+                console.error('Erro ao copiar endereço:', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+    </script>
+</body>
+</html>
